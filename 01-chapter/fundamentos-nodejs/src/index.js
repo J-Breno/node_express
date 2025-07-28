@@ -125,9 +125,25 @@ app.put("/account", verifyIfExistsAccountCPF, (req, res) => {
   return res.status(201).send();
 });
 
-app.get('/account', verifyIfExistsAccountCPF, (req, res) => {
-    const { customer } = req;
-    return res.json(customer)
-})
+app.get("/account", verifyIfExistsAccountCPF, (req, res) => {
+  const { customer } = req;
+  return res.json(customer);
+});
+
+app.delete("/account", verifyIfExistsAccountCPF, (req, res) => {
+  const { customer } = req;
+
+  customers.splice(customer, 1);
+
+  return res.status(204).send();
+});
+
+app.get("/balance", verifyIfExistsAccountCPF, (req, res) => {
+  const { customer } = req;
+
+  const balance = getBalance(customer.statement);
+
+  return res.json(balance);
+});
 
 app.listen(3333);
