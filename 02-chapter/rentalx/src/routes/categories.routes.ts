@@ -11,6 +11,12 @@ categoriesRoutes.post('/', (req, res) => {
     categoriesRepository.create({name, description})
 
     return res.status(201).send();
+});
+
+categoriesRoutes.get("/", (req, res) => {
+    const all = categoriesRepository.list();
+    
+    return res.json(all);
 })
 
 export { categoriesRoutes };
