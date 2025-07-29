@@ -1,18 +1,20 @@
 import { Router } from 'express';
-import { v4 as uuidV4 } from 'uuid';
+import { Category } from '../model/Category';
 
 const categoriesRoutes = Router()
 
-const categories = [];
+const categories: Category[] = [];
 
 categoriesRoutes.post('/', (req, res) => {
     const { name, description } = req.body;
 
-    const category = {
+    const category: Category = new Category();
+
+    Object.assign(category, {
         name,
         description,
-        id: uuidV4()
-    }
+        created_at: new Date();
+    })
 
     categories.push(category)
 
