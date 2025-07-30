@@ -5,3 +5,13 @@
 É uma plataforma open-source permite execução da linguagem javascript do lado do servidor
 
 Middlewares (ou intermediários) são funções que ficam entre a requisição do cliente e a resposta do servidor, interceptando essa comunicação para realizar algum tipo de processamento, como:
+
+## SOLID
+
+é um principo
+
+S => SRP - Single Responsability Principle(Princípio da Responsabilidade)
+O => OCP - Open-Closed Principle(Princípio aberto/fechado)
+L => LSP - Liskov Segregation Principle(Princípio de Substituição de Liskov)
+I => ISP - Interface Segregation Principle(Princípio da Segregação de interface)
+D => DIP - Dependency Inversion Principle(Princípio da inversão de Dependência)	
