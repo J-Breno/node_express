@@ -26,3 +26,12 @@ yarn add csv-parse
 ```
 
 usecase são as regras de negócio da nossa aplicação
+
+## Documentação com o SWAGGER
+
+### Intalação do swagger-ui-express
+
+```
+yarn add swagger-ui-express
+yarn add @types/swagger-ui-express
+```
