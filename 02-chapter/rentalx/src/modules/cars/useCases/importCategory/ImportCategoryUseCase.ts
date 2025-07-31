@@ -27,6 +27,7 @@ export class ImportCategoryUseCase {
           });
         })
         .on("end", () => {
+          fs.promises.unlink(file.path);
           resolve(categories);
         })
         .on("error", (err) => {
@@ -37,17 +38,17 @@ export class ImportCategoryUseCase {
 
   async execute(file: Express.Multer.File): Promise<void> {
     const categories = await this.loadCategory(file);
-    categories.map(async category => {
-        const { name, description } = category;
+    categories.map(async (category) => {
+      const { name, description } = category;
 
-        const existCategory = this.categoryRepository.findByName(name);
+      const existCategory = this.categoryRepository.findByName(name);
 
-        if(existCategory) {
-            this.categoryRepository.create({
-                name,
-                description
-            })
-        }
-    })
+      if (existCategory) {
+        this.categoryRepository.create({
+          name,
+          description,
+        });
+      }
+    });
   }
 }
