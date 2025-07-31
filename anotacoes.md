@@ -15,3 +15,14 @@ O => OCP - Open-Closed Principle(Princípio aberto/fechado)
 L => LSP - Liskov Segregation Principle(Princípio de Substituição de Liskov)
 I => ISP - Interface Segregation Principle(Princípio da Segregação de interface)
 D => DIP - Dependency Inversion Principle(Princípio da inversão de Dependência)	
+
+## UPLOAD de arquivos com biblioteca multer
+
+### Instalação 
+
+```
+yarn add multer @types/multer
+yarn add csv-parse
+```
+
+usecase são as regras de negócio da nossa aplicação
