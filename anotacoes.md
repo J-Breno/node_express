@@ -58,3 +58,4 @@ isso tem que ser dentro do container:
 yarn typeorm migration:run
 
 Lembrando, o banco de dados tem que se contectar com o host do wsl, já a api, não precisa .
+yarn add tsyringe
