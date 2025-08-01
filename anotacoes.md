@@ -35,3 +35,13 @@ usecase são as regras de negócio da nossa aplicação
 yarn add swagger-ui-express
 yarn add @types/swagger-ui-express
 ```
+
+## DOCKER
+
+é uma ferramenta para riação de containers
+Container: Ambiente isolado ou seja, tipo uma  classe
+Imagens: Instrução para criação de um container, ou seja, tipo uma instancia de uma classe
+
+criando imagem docker: docker build -t rentx .
+rodando a imagem: docker run -p 3333:3333 rentx
+para executar é: docker exec -it a70d /bin/bash
