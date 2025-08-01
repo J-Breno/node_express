@@ -45,3 +45,4 @@ Imagens: Instrução para criação de um container, ou seja, tipo uma instancia
 criando imagem docker: docker build -t rentx .
 rodando a imagem: docker run -p 3333:3333 rentx
 para executar é: docker exec -it a70d /bin/bash
+docker-compose up
