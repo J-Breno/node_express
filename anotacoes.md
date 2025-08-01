@@ -46,3 +46,15 @@ criando imagem docker: docker build -t rentx .
 rodando a imagem: docker run -p 3333:3333 rentx
 para executar é: docker exec -it a70d /bin/bash
 docker-compose up
+descobrir ip: docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' rentx
+## TypeORm 
+
+```
+yarn add typeorm reflect-metadata
+yarn add pg
+```
+criando migrations:  yarn typeorm migration:create src/database/migrations/CreateCategories
+isso tem que ser dentro do container:
+yarn typeorm migration:run
+
+Lembrando, o banco de dados tem que se contectar com o host do wsl, já a api, não precisa .
