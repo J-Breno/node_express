@@ -1,11 +1,16 @@
 import { Request, Response } from "express";
 import { ImportCategoryUseCase } from "./ImportCategoryUseCase";
-export class ImportCategoryController {
-    constructor(private importCategoryUseCase: ImportCategoryUseCase) {}
+import { container, inject, injectable } from "tsyringe";
 
-    handle(req: Request, res: Response) {
+export class ImportCategoryController {
+    
+
+   async handle(req: Request, res: Response): Promise<Response> {
         const { file } = req;
-        this.importCategoryUseCase.execute(file)
+
+        const importCategoryUseCase = container.resolve(ImportCategoryUseCase)
+
+        await importCategoryUseCase.execute(file)
         return res.send();
     }
 }
