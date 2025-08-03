@@ -59,3 +59,16 @@ yarn typeorm migration:run
 
 Lembrando, o banco de dados tem que se contectar com o host do wsl, já a api, não precisa .
 yarn add tsyringe
+
+## Instalação Bcrypt
+
+```
+yarn add bcrypt
+yarn add @types/bcrypt
+```
+## Instalação jsonwebtoken
+
+```
+yarn add jsonwebtoken
+yarn add @types/jsonwebtoken
+```
