@@ -1,6 +1,7 @@
 import { inject, injectable } from "tsyringe";
 import { IUsersRepository } from "../../repositories/IUsersRepository";
 import { ICreateUserDTO } from "../../dtos/ICreateUserDTO";
+import { hash } from "bcrypt";
 
 @injectable()
 export class CreateUserUseCase {
@@ -8,20 +9,25 @@ export class CreateUserUseCase {
     @inject("UsersRepository")
     private userRepository: IUsersRepository
   ) {}
-  
+
   async execute({
     name,
     email,
-    username,
     driver_license,
     password,
   }: ICreateUserDTO): Promise<void> {
+    const userAlreadyExists = await this.userRepository.findByEmail(email);
+
+    if (userAlreadyExists) {
+      throw new Error("User already exists");
+    }
+    const passwordHash = await hash(password, 8);
+
     await this.userRepository.create({
       name,
       email,
-      username,
       driver_license,
-      password,
+      password: passwordHash,
     });
   }
 }

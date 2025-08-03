@@ -8,8 +8,10 @@
     "typeorm": "ts-node-dev ./node_modules/typeorm/cli"
   },
   "dependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/swagger-ui-express": "^4.1.8",
     "@types/uuid": "^10.0.0",
+    "bcrypt": "^6.0.0",
     "csv-parse": "4",
     "express": "^4.18.2",
     "multer": "^2.0.2",

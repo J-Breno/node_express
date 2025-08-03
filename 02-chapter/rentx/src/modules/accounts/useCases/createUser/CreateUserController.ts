@@ -8,7 +8,6 @@ export class CreateUserController {
     const createUserUseCase = container.resolve(CreateUserUseCase);
     await createUserUseCase.execute({
       name,
-      username,
       password,
       email,
       driver_license,
