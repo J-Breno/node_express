@@ -72,3 +72,21 @@ yarn add @types/bcrypt
 yarn add jsonwebtoken
 yarn add @types/jsonwebtoken
 ```
+
+## Instalação errors
+
+```
+ yarn add express-async-errors
+```
+
+## Testes e regras de negócio
+
+Testes unitário - useCase; testa regra de negócio, casos de sucesso, cassos de erros;
+
+Testes de integração - Testar a aplicação inteira, desde quando a rota é chamado, até o retorno da requisição.
+A conexção com o banco de dados, cria um banco de teste, não é no banco real;
+Chama serviços internos;
+-> routes -> controllers -> useCases -> repository
+<- repository -< useCase -< controllers -< routes
+
+TDD - Desenvolvimento desenvolvido por teste. Começa pelo teste e depois desenvolve.
