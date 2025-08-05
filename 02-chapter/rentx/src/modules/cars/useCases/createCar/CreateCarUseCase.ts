@@ -1,5 +1,7 @@
 import { inject, injectable } from "tsyringe";
 import { ICarsRepository } from "../../repositories/ICarsRepository";
+import { AppError } from "../../../../errors/AppError";
+import { Car } from "../../infra/typeorm/entities/Car";
 
 interface IRequest {
   name: string;
@@ -11,10 +13,10 @@ interface IRequest {
   category_id: string;
 }
 
-@injectable()
+// @injectable()
 export class CreateCarUseCase {
   constructor(
-    @inject("CarsRepository")
+    // @inject("CarsRepository")
     private carsRepository: ICarsRepository
   ) {}
 
@@ -26,8 +28,16 @@ export class CreateCarUseCase {
     fine_amount,
     license_plate,
     name,
-  }: IRequest): Promise<void> {
-    this.carsRepository.create({
+  }: IRequest): Promise<Car> {
+    const carAlreadyExists = await this.carsRepository.findByLicensePlate(
+      license_plate
+    );
+
+    if (carAlreadyExists) {
+      throw new AppError("Car already exists");
+    }
+
+    const car = await this.carsRepository.create({
       brand,
       category_id,
       daily_rate,
@@ -36,5 +46,7 @@ export class CreateCarUseCase {
       license_plate,
       name,
     });
+
+    return car;
   }
 }
