@@ -1,22 +1,23 @@
 import { getRepository, Repository } from "typeorm";
-import { ICreateUserDTO } from "../../dtos/ICreateUserDTO";
-import { IUsersRepository } from "../IUsersRepository";
-import { User } from "../../entities/User";
+import { IUsersRepository } from "../../../repositories/IUsersRepository";
+import { User } from "../entities/User";
+import { ICreateUserDTO } from "../../../dtos/ICreateUserDTO";
 
 export class UsersRepository implements IUsersRepository {
   private repository: Repository<User>;
 
+
   constructor() {
     this.repository = getRepository(User);
   }
-    async findById(user_id: string): Promise<User> {
-        const user = await this.repository.findOne(user_id);
-        return user;
-    }
-    async findByEmail(email: string): Promise<User> {
-        const user = await this.repository.findOne({email})
-        return user;
-    }
+  async findById(user_id: string): Promise<User> {
+    const user = await this.repository.findOne(user_id);
+    return user;
+  }
+  async findByEmail(email: string): Promise<User> {
+    const user = await this.repository.findOne({ email });
+    return user;
+  }
 
   async create({
     name,
@@ -24,7 +25,7 @@ export class UsersRepository implements IUsersRepository {
     password,
     driver_license,
     avatar,
-    id
+    id,
   }: ICreateUserDTO): Promise<void> {
     const user = this.repository.create({
       name,
@@ -32,7 +33,7 @@ export class UsersRepository implements IUsersRepository {
       password,
       driver_license,
       avatar,
-      id
+      id,
     });
     await this.repository.save(user);
   }

@@ -1,9 +1,9 @@
 import { getRepository, Repository } from "typeorm";
-import { Specification } from "../../entities/Specification";
+import { Specification } from "../entities/Specification";
 import {
   ICreateSpecificationDTO,
   ISpecificationRepository,
-} from "../ISpecificationsRepository";
+} from "../../../repositories/ISpecificationsRepository";
 
 export class SpecificationRepository implements ISpecificationRepository {
   private repository: Repository<Specification>;
@@ -21,7 +21,7 @@ export class SpecificationRepository implements ISpecificationRepository {
   }
 
   async findByName(name: string): Promise<Specification> {
-    const specification = await this.repository.findOne({name});
+    const specification = await this.repository.findOne({ name });
     return specification;
   }
 }
