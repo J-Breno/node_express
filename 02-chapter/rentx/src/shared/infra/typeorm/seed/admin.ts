@@ -1,9 +1,9 @@
 import { hash } from "bcrypt";
 import { v4 as uuidV4 } from "uuid";
-import createConnect from '../index'
+import createConnect from "../index";
 
 async function create() {
-  const connection = await createConnect("localhost");
+  const connection = await createConnect("172.20.222.150");
 
   const id = uuidV4();
   const password = await hash("admin", 8);
@@ -13,7 +13,7 @@ async function create() {
         VALUES('${id}', 'admin', 'admin@rentx.com.br', '${password}', true, 'now()', 'XXXXX')`
   );
 
-  await connection.close;
+  await connection.close();
 }
 
 create().then(() => console.log("User admin created!"));
